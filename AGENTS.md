@@ -24,6 +24,20 @@ Run the CLI under Node, never Bun.
 - `evals/` is filesystem evals (`evals/evals.config.ts` required).
   Not `bot/evals/`. That path is ignored.
 
+## Repo review
+
+- `bot/tools/list_repos.ts` and `bot/tools/review_repo.ts` are read-only
+  (`effect: "read"`). They gather evidence only; report-card wording lives
+  in `bot/instructions.md`.
+- Shared helpers (error classification, secret-path detection, excerpt
+  redaction, byte caps) live in `bot/lib/github_review.ts`.
+- Never fetch or return contents of secret-looking files; report paths only.
+  Keep excerpts redacted and within the byte budget.
+- Token needs fine-grained "Contents: Read-only" + "Metadata: Read-only"
+  with Repository access = All repositories.
+- Any GitHub write still goes through `create_draft` → `approve_draft`.
+  Keep the `purpose === "eval"` gate in `approve_draft.ts`.
+
 ## Do not
 
 - Grow host TypeScript for formatting, classification, or reply composition.
