@@ -171,7 +171,7 @@ const SECRET_VALUE_PATTERNS: RegExp[] = [
   /\b(eyJ[A-Za-z0-9_-]{10,}\.){2}[A-Za-z0-9_-]{10,}\b/g,
 ];
 const ASSIGNMENT_PATTERN =
-  /((?:[REDACTED]|passwd|pwd|secret|token|api[_-]?key|access[_-]?key|private[_-]?key|client[_-]?secret)["']?\s*[:=]\s*)(["']?)([^\s"'`,;]{8,})\2/gi;
+  /((?:password|passwd|pwd|secret|token|api[_-]?key|access[_-]?key|private[_-]?key|client[_-]?secret)["']?\s*[:=]\s*)(["']?)([^\s"'`,;]{8,})\2/gi;
 
 export function redactSecrets(text: string): { text: string; redactions: number } {
   let redactions = 0;
